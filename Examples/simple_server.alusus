@@ -21,12 +21,12 @@ import "Srl/Console.alusus";
 import "Srl/String.alusus";
 import "Srl/Memory.alusus";
 import "Apm.alusus";
-Apm.importPackage("Alusus/Http@0.3");
+Apm.importPackage("Alusus/Http@1.0");
 
 module TestModule {
     use Srl;
     func start() {
-        def context: ptr[Http.Context] = Http.startServer(callbackRequest~ptr, "This is some user data!", "8080");
+        var context: ptr[Http.Context] = Http.startServer(callbackRequest~ptr, "This is some user data!", "8080");
         Console.print("Server is listening on port 8080\nhttp://localhost:8080/\nPress enter to close server.");
         Console.getChar(); // stop proccess here waiting user to press enter
         Http.stopServer(context); // stop the server
@@ -35,7 +35,7 @@ module TestModule {
     };
 
     func callbackRequest(connection: ptr[Http.Connection]): Int {
-        def requestInfo: ptr[Http.RequestInfo] = Http.getRequestInfo(connection);
+        var requestInfo: ptr[Http.RequestInfo] = Http.getRequestInfo(connection);
         def content: array[Char, 1024];
 
         String.assign(

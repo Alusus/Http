@@ -77,15 +77,15 @@ def WebSocketDataCallback: alias ptr[func (connection: ptr[Connection], bits: In
 استخرج كل جزء قبل التحقق منه:
 
 ```
-عرف رمز_العملية: صـحيح = بتات & 0x0F؛
-عرف نهائي: ثـنائي = (بتات & 0x80) != 0؛
+متغير رمز_العملية: صـحيح = بتات & 0x0F؛
+متغير نهائي: ثـنائي = (بتات & 0x80) != 0؛
 ```
 
 <div dir=ltr>
 
 ```alusus
-def opcode: Int = bits & 0x0F;
-def fin: Bool = (bits & 0x80) != 0;
+var opcode: Int = bits & 0x0F;
+var fin: Bool = (bits & 0x80) != 0;
 ```
 
 </div>
@@ -271,14 +271,14 @@ func closeWebSocket(connection: ptr[Connection]): Int;
 اشمل "مـتم/طـرفية.أسس"؛
 اشمل "مـتم/نـص.أسس"؛
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Http@0.3"، "بـننت.أسس")؛
+مـحا.اشمل_حزمة("Alusus/Http@1.0"، "بـننت.أسس")؛
 
 وحدة مـثال_ويب_سوكت {
     استخدم مـتم؛
 
     دالة ابدأ() {
         // بدء تشغيل خادم HTTP
-        عرف سياق: مؤشر[بـننت.سـياق] = بـننت.شغل_الخادم(معالج_طلب_بننف~مؤشر، "8080")؛
+        متغير سياق: مؤشر[بـننت.سـياق] = بـننت.شغل_الخادم(معالج_طلب_بننف~مؤشر، "8080")؛
 
         // تسجيل معالج WebSocket
         بـننت.حدد_معالج_ويب_سوكت(
@@ -296,7 +296,7 @@ func closeWebSocket(connection: ptr[Connection]): Int;
     }
 
     دالة معالج_طلب_بننف(اتصال: مؤشر[بـننت.اتـصال]): صـحيح {
-        عرف معلومات_الطلب: مؤشر[بـننت.مـعلومات_الطلب] = بـننت.هات_معلومات_الطلب(اتصال)؛
+        متغير معلومات_الطلب: مؤشر[بـننت.مـعلومات_الطلب] = بـننت.هات_معلومات_الطلب(اتصال)؛
         إذا نـص.أمتطابق(معلومات_الطلب~محتوى.المعرف_المحلي، "/websocket") {
             أرجع 0؛
         }
@@ -350,14 +350,14 @@ func closeWebSocket(connection: ptr[Connection]): Int;
 import "Srl/Console.alusus";
 import "Srl/String.alusus";
 import "Apm.alusus";
-Apm.importPackage("Alusus/Http@0.3");
+Apm.importPackage("Alusus/Http@1.0");
 
 module WebSocketExample {
     use Srl;
 
     func start() {
         // بدء تشغيل خادم HTTP
-        def context: ptr[Http.Context] = Http.startServer(handleHttpRequest~ptr, "8080");
+        var context: ptr[Http.Context] = Http.startServer(handleHttpRequest~ptr, "8080");
 
         // تسجيل معالج WebSocket
         Http.setWebSocketHandler(
@@ -375,7 +375,7 @@ module WebSocketExample {
     };
 
     func handleHttpRequest(connection: ptr[Http.Connection]): Int {
-        def req: ptr[Http.RequestInfo] = Http.getRequestInfo(connection);
+        var req: ptr[Http.RequestInfo] = Http.getRequestInfo(connection);
         if String.isEqual(req~cnt.localUri, "/websocket") return 0;
 
         // معالجة طلبات HTTP العادية

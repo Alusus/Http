@@ -20,7 +20,7 @@
 import "Srl/Console.alusus";
 import "Srl/String.alusus";
 import "Apm.alusus";
-Apm.importPackage("Alusus/Http@0.3");
+Apm.importPackage("Alusus/Http@1.0");
 
 module WebSocketChat {
     use Srl;
@@ -30,7 +30,7 @@ module WebSocketChat {
     }
 
     def clients: array[Client, 32];
-    def clientCount: Int = 0;
+    var clientCount: Int = 0;
 
     func onWebSocketConnect(conn: ptr[Http.Connection], _: ptr[Void]): Int {
         clients(clientCount).conn = conn;
@@ -53,11 +53,11 @@ module WebSocketChat {
     ): Int {
         if (bits & 0x0F) != 1 return 1; // Ignore non-text frames
 
-        def i: Int = 0;
+        var i: Int = 0;
         while i < clientCount and clients(i).conn != conn {
             ++i;
         }
-        def msg: String = String.format("user %i: %s", i + 1, String(data, len).buf);
+        var msg: String = String.format("user %i: %s", i + 1, String(data, len).buf);
         for i = 0, i < clientCount, ++i {
             Http.writeTextToWebSocket(clients(i).conn, msg);
         }
@@ -66,10 +66,10 @@ module WebSocketChat {
     }
 
     func onWebSocketClose(conn: ptr[Http.Connection], _: ptr[Void]): Void {
-        def i: Int = 0;
+        var i: Int = 0;
         while i < clientCount {
             if clients(i).conn == conn {
-                def j: Int = i;
+                var j: Int = i;
                 while j < clientCount - 1 {
                     clients(j).conn = clients(j + 1).conn;
                     ++j;
@@ -85,12 +85,12 @@ module WebSocketChat {
     }
 
     func handleHttpRequest(conn: ptr[Http.Connection]): Int {
-        def req: ptr[Http.RequestInfo] = Http.getRequestInfo(conn);
+        var req: ptr[Http.RequestInfo] = Http.getRequestInfo(conn);
 
         if String.isEqual(req~cnt.localUri, "/websocket") return 0;
 
         if String.isEqual(req~cnt.localUri, "/") {
-            def html: CharsPtr =
+            var html: CharsPtr =
                 "<!DOCTYPE html><html><body>"
                 "<h2>Broadcast Chat</h2>"
                 "<input id='msg' placeholder='Message'>"
@@ -118,7 +118,7 @@ module WebSocketChat {
     }
 
     func start() {
-        def ctx: ptr[Http.Context] = Http.startServer(handleHttpRequest~ptr, {
+        var ctx: ptr[Http.Context] = Http.startServer(handleHttpRequest~ptr, {
             "listening_ports", "8080"
         });
 

@@ -46,8 +46,8 @@ Called when data is received from the client. The `bits` parameter is the raw fi
 Extract each piece before checking it:
 
 ```alusus
-def opcode: Int = bits & 0x0F;
-def fin: Bool = (bits & 0x80) != 0;
+var opcode: Int = bits & 0x0F;
+var fin: Bool = (bits & 0x80) != 0;
 ```
 
 * `opcode` values:
@@ -151,14 +151,14 @@ Close WebSocket connection gracefully.
 import "Srl/Console.alusus";
 import "Srl/String.alusus";
 import "Apm.alusus";
-Apm.importPackage("Alusus/Http@0.3");
+Apm.importPackage("Alusus/Http@1.0");
 
 module WebSocketExample {
     use Srl;
 
     func start() {
         // Start HTTP server
-        def context: ptr[Http.Context] = Http.startServer(handleHttpRequest~ptr, "8080");
+        var context: ptr[Http.Context] = Http.startServer(handleHttpRequest~ptr, "8080");
         
         // Register WebSocket handler
         Http.setWebSocketHandler(
@@ -176,7 +176,7 @@ module WebSocketExample {
     };
 
     func handleHttpRequest(connection: ptr[Http.Connection]): Int {
-        def req: ptr[Http.RequestInfo] = Http.getRequestInfo(connection);
+        var req: ptr[Http.RequestInfo] = Http.getRequestInfo(connection);
         if String.isEqual(req~cnt.localUri, "/websocket") return 0;
 
         // Handle regular HTTP requests

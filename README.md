@@ -10,7 +10,7 @@ You can add it to the project using APM:
 
 ```
 import "Apm.alusus";
-Apm.importPackage("Alusus/Http@0.3");
+Apm.importPackage("Alusus/Http@1.0");
 ```
 
 ## Example
@@ -20,7 +20,7 @@ import "Srl/Console.alusus";
 import "Srl/String.alusus";
 import "Srl/Memory.alusus";
 import "Apm.alusus";
-Apm.importPackage("Alusus/Http@0.3");
+Apm.importPackage("Alusus/Http@1.0");
 
 module TestModule {
     use Srl;
@@ -29,7 +29,7 @@ module TestModule {
         
         // define a pointer to the context of the server.
         // the server is executing the given function on the port 8080
-        def context: ptr[Http.Context] = Http.startServer(callbackRequest~ptr, "8080");
+        var context: ptr[Http.Context] = Http.startServer(callbackRequest~ptr, "8080");
 
         Console.print("Server is listening on port 8080\nhttp://localhost:8080/\nPress enter to close server.");
         // wait for a key press from the user to stop the server
@@ -45,7 +45,7 @@ module TestModule {
     // the function we want the server to execute
     func callbackRequest(connection: ptr[Http.Connection]): Int {
         // define a variable for holding connection request information.
-        def requestInfo: ptr[Http.RequestInfo] = Http.getRequestInfo(connection);
+        var requestInfo: ptr[Http.RequestInfo] = Http.getRequestInfo(connection);
         // define a variable to store the content we want to show
         def content: array[Char, 1024];
 
@@ -93,19 +93,7 @@ For a complete working example, see [websocket_server.alusus](Examples/websocket
 
 ### Context
 
-```
-class Context{
-    def stopFlag: int;
-};
-```
 This class holds the information about the context.
-
-#### stopFlag
-
-```
-def stopFlag: int
-```
-Whether to stop the event loop.
 
 ### Callbacks
 

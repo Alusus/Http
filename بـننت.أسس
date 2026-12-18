@@ -18,84 +18,79 @@
 اشمل "Http.alusus";
 اشمل"مـتم/مـصفوفة.أسس"؛
 
-عرف بـننت: لقب Http؛
+ترجمة ar بـننت: Http؛
 @دمج وحدة بـننت {
-    عرف هات_اعتماديات_البناء: لقب getBuildDependencies؛
+    ترجمة ar هات_اعتماديات_البناء: getBuildDependencies؛
 
-    عرف سـياق: لقب Context؛
-    @دمج صنف سـياق {
-        عرف علم_التوقف: لقب stopFlag؛
-    }
+    ترجمة ar سـياق: Context؛
 
-    عرف مـنادى_الطلب: لقب RequestCallback؛
+    ترجمة ar مـنادى_الطلب: RequestCallback؛
 
-    عرف مـناديات: لقب Callbacks؛
+    ترجمة ar مـناديات: Callbacks؛
     @دمج صنف مـناديات {
-        عرف بداية_الطلب: لقب beginRequest؛
-        عرف نهاية_الطلب: لقب endRequest؛
-        عرف تسجيل_رسالة: لقب logMessage؛
-        عرف تسجيل_ولوج: لقب  logAccess؛
-        عرف تهيئة_طما:لقب initSsl؛
-        عرف غلق_الاتصال: لقب connectionClose؛
-        عرف فتح_ملف: لقب openFile؛
-        عرف خطأ_بننف: لقب httpError؛
-        عرف تهيئة_السياق: لقب initContext؛
-        عرف تهيئة_الموضوع: لقب initThread؛
-        عرف نهاية_السياق: لقب exitContext؛
+        ترجمة ar بداية_الطلب: beginRequest؛
+        ترجمة ar نهاية_الطلب: endRequest؛
+        ترجمة ar تسجيل_رسالة: logMessage؛
+        ترجمة ar تسجيل_ولوج: logAccess؛
+        ترجمة ar تهيئة_طما: initSsl؛
+        ترجمة ar غلق_الاتصال: connectionClose؛
+        ترجمة ar خطأ_بننف: httpError؛
+        ترجمة ar تهيئة_السياق: initContext؛
+        ترجمة ar تهيئة_الموضوع: initThread؛
+        ترجمة ar نهاية_السياق: exitContext؛
     }
 
-    عرف مـعلومات_الطلب: لقب RequestInfo؛
+    ترجمة ar مـعلومات_الطلب: RequestInfo؛
     @دمج صنف مـعلومات_الطلب {
-        عرف طريقة_الطلب: لقب requestMethod؛
-        عرف معرف_الطلب: لقب requestUri؛
-        عرف المعرف_المحلي: لقب localUri؛
-        عرف معرف: لقب uri;
-        عرف إصدار_بننف: لقب httpVersion؛
-        عرف نص_الاستعلام: لقب queryString؛
-        عرف المستخدم_البعيد: لقب remoteUser؛
-        عرف العنوان_البعيد: لقب remoteAddr؛
-        عرف طول_المحتوى: لقب contentLength؛
-        عرف المنفذ_البعيد: لقب remotePort؛
-        عرف مشفر: لقب isSsl؛
-        عرف بيانات_المستخدم: لقب userData؛
-        عرف بيانات_الاتصال: لقب connData؛
-        عرف عدد_الترويسات: لقب numberHeaders؛
-        عرف ترويسات_بننف: لقب httpHeaders؛
+        ترجمة ar طريقة_الطلب: requestMethod؛
+        ترجمة ar معرف_الطلب: requestUri؛
+        ترجمة ar المعرف_المحلي: localUri؛
+        ترجمة ar إصدار_بننف: httpVersion؛
+        ترجمة ar نص_الاستعلام: queryString؛
+        ترجمة ar المستخدم_البعيد: remoteUser؛
+        ترجمة ar العنوان_البعيد: remoteAddr؛
+        ترجمة ar طول_المحتوى: contentLength؛
+        ترجمة ar المنفذ_البعيد: remotePort؛
+        ترجمة ar مشفر: isSsl؛
+        ترجمة ar بيانات_المستخدم: userData؛
+        ترجمة ar بيانات_الاتصال: connData؛
+        ترجمة ar عدد_الترويسات: numberHeaders؛
+        ترجمة ar ترويسات_بننف: httpHeaders؛
     }
 
-    عرف تـرويسة: لقب Header؛
+    ترجمة ar تـرويسة: Header؛
     @دمج صنف تـرويسة {
-        عرف اسم: لقب name؛
-        عرف قيمة: لقب value؛
+        ترجمة ar اسم: name؛
+        ترجمة ar قيمة: value؛
     }
 
-    عرف اتـصال: لقب Connection؛
+    ترجمة ar اتـصال: Connection؛
 
-    عرف حدد_بيانات_اتصال_المستخدم: لقب setUserConnectionData؛
-    عرف هات_بيانات_إتصال_المستخدم: لقب getUserConnectionData؛
+    ترجمة ar حدد_بيانات_اتصال_المستخدم: setUserConnectionData؛
+    ترجمة ar هات_بيانات_إتصال_المستخدم: getUserConnectionData؛
     
     // أصناف ويب سوكت
-    عرف مـنادى_اتصال_ويب_سوكت: لقب WebSocketConnectCallback؛
-    عرف مـنادى_استعداد_ويب_سوكت: لقب WebSocketReadyCallback؛
-    عرف مـنادى_بيانات_ويب_سوكت: لقب WebSocketDataCallback؛
-    عرف مـنادى_إغلاق_ويب_سوكت: لقب WebSocketCloseCallback؛
+    ترجمة ar مـنادى_اتصال_ويب_سوكت: WebSocketConnectCallback؛
+    ترجمة ar مـنادى_استعداد_ويب_سوكت: WebSocketReadyCallback؛
+    ترجمة ar مـنادى_بيانات_ويب_سوكت: WebSocketDataCallback؛
+    ترجمة ar مـنادى_إغلاق_ويب_سوكت: WebSocketCloseCallback؛
 
-    عرف شغل_الخادم: لقب startServer؛
-    عرف أوقف_الخادم: لقب stopServer؛
-    عرف اقرأ: لقب read؛
-    عرف اكتب: لقب write؛
-    عرف اطبع: لقب print؛
-    عرف أرسل_ملف: لقب sendFile؛
-    عرف هات_الارتباط: لقب getCookie؛
-    عرف هات_الترويسة: لقب getHeader؛
-    عرف هات_معلومات_الطلب: لقب getRequestInfo؛
-    عرف هات_متغير: لقب getVariable؛
+    ترجمة ar شغل_الخادم: startServer؛
+    ترجمة ar أوقف_الخادم: stopServer؛
+    ترجمة ar اقرأ: read؛
+    ترجمة ar اكتب: write؛
+    ترجمة ar اطبع: print؛
+    ترجمة ar أرسل_ملف: sendFile؛
+    ترجمة ar هات_الارتباط: getCookie؛
+    ترجمة ar هات_الترويسة: getHeader؛
+    ترجمة ar هات_معلومات_الطلب: getRequestInfo؛
+    ترجمة ar هات_متغير: getVariable؛
 
     // دالات ويب سوكت
-    عرف حدد_معالج_ويب_سوكت: لقب setWebSocketHandler؛
-    عرف حدد_معالج_ويب_سوكت_مع_البروتوكولات_الفرعية: لقب setWebSocketHandlerWithSubprotocols؛
-    عرف اكتب_في_ويب_سوكت: لقب writeToWebSocket؛
-    عرف اكتب_نصا_في_ويب_سوكت: لقب writeTextToWebSocket؛
-    عرف اكتب_رقميا_في_ويب_سوكت: لقب writeBinaryToWebSocket؛
-    عرف أغلق_ويب_سوكت: لقب closeWebSocket؛
+    ترجمة ar حدد_معالج_ويب_سوكت: setWebSocketHandler؛
+    ترجمة ar حدد_معالج_ويب_سوكت_مع_البروتوكولات_الفرعية: setWebSocketHandlerWithSubprotocols؛
+    ترجمة ar اكتب_في_ويب_سوكت: writeToWebSocket؛
+    ترجمة ar اكتب_نصا_في_ويب_سوكت: writeTextToWebSocket؛
+    ترجمة ar اكتب_رقميا_في_ويب_سوكت: writeBinaryToWebSocket؛
+    ترجمة ar أغلق_ويب_سوكت: closeWebSocket؛
 }

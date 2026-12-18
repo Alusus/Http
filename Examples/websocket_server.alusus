@@ -21,13 +21,13 @@ import "Srl/Console.alusus";
 import "Srl/String.alusus";
 import "Srl/Memory.alusus";
 import "Apm.alusus";
-Apm.importPackage("Alusus/Http@0.3");
+Apm.importPackage("Alusus/Http@1.0");
 
 module WebSocketExample {
     use Srl;
 
     func start() {
-        def context: ptr[Http.Context] =
+        var context: ptr[Http.Context] =
             Http.startServer(handleHttpRequest~ptr, {
             "document_root", ".",
             "listening_ports", "8080",
@@ -55,7 +55,7 @@ module WebSocketExample {
     }
 
     func handleHttpRequest(connection: ptr[Http.Connection]): Int {
-        def req: ptr[Http.RequestInfo] = Http.getRequestInfo(connection);
+        var req: ptr[Http.RequestInfo] = Http.getRequestInfo(connection);
 
 
         if String.isEqual(req~cnt.localUri, "/websocket") {
@@ -63,7 +63,7 @@ module WebSocketExample {
         }
 
         if String.isEqual(req~cnt.localUri, "/") {
-            def page: CharsPtr =
+            var page: CharsPtr =
                 "<!DOCTYPE html>\n"
                 "<html>\n"
                 "<head><meta charset=\"utf-8\"><title>WebSocket Test</title></head>\n"
@@ -127,7 +127,7 @@ module WebSocketExample {
     ): Void {
         Console.print("WebSocket ready\n");
 
-        def msg: CharsPtr = "Welcome to the WebSocket server!";
+        var msg: CharsPtr = "Welcome to the WebSocket server!";
         Http.writeTextToWebSocket(connection, msg);
     }
 
